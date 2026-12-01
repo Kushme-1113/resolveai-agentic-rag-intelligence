@@ -45,7 +45,7 @@ rag_eval_df = pd.read_csv(DEMO_DIR / "rag_eval_details.csv")
 
 
 @st.cache_resource
-def load_rag_and_agent():
+def load_rag_and_agent(_cache_version: str = "v2"):
     rag = HybridRAGEngine()
     agent = build_resolveai_agent(rag)
     return rag, agent
