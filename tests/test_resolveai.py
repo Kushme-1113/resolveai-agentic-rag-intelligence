@@ -11,6 +11,7 @@ sys.path.insert(0, str(BASE_DIR))
 from api.main import app
 from src.agent_graph import build_resolveai_agent, run_agent_query
 from src.data_pipeline import redact_pii
+from src.database import safe_readonly_product_stats
 from src.llm_service import LLMService
 from src.rag_engine import HybridRAGEngine, chunk_text
 
@@ -77,3 +78,10 @@ def test_n8n_workflows_and_fastapi_health():
     r = client.get("/health")
     assert r.status_code == 200
     assert r.json()["status"] == "ok"
+
+    # Cloud CSV fallback schema parity check (when DuckDB is omitted on free hosts)
+    rows = safe_readonly_product_stats("Credit card", db_path=BASE_DIR / "nonexistent.duckdb")
+    if rows:
+        assert "complaints" in rows[0] and "timely_pct" in rows[0]
+        synth = LLMService(mode="extractive").synthesize("Credit card rules?", [{"chunk_id": "DOC#C1", "title": "T", "text": "Txt"}], rows)
+        assert "Credit card:" in synth["text"]

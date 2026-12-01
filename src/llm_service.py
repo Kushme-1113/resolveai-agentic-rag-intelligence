@@ -47,7 +47,7 @@ class LLMService:
         sql_line = ""
         if sql_stats:
             parts = [
-                f"{r['product_group']}: {r['complaints']} complaints ({r['timely_pct']}% timely)"
+                f"{r.get('product_group', 'Unknown')}: {r.get('complaints', r.get('total_complaints', 0))} complaints ({r.get('timely_pct', r.get('timely_response_pct', 0))}% timely)"
                 for r in sql_stats[:4]
             ]
             sql_line = "\nRead-Only DuckDB Analytics:\n" + "; ".join(parts)
@@ -120,7 +120,7 @@ class LLMService:
         sql_note = ""
         if sql_stats:
             summary_parts = [
-                f"{r['product_group']}: {r['complaints']} complaints ({r['timely_pct']}% timely)"
+                f"{r.get('product_group', 'Unknown')}: {r.get('complaints', r.get('total_complaints', 0))} complaints ({r.get('timely_pct', r.get('timely_response_pct', 0))}% timely)"
                 for r in sql_stats[:3]
             ]
             sql_note = "\n\n**Read-Only DuckDB Complaint Analytics:** " + "; ".join(summary_parts)

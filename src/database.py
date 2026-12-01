@@ -67,7 +67,9 @@ def safe_readonly_product_stats(
         demo_csv = DEMO_DIR / "product_summary.csv"
         if not demo_csv.exists():
             return []
-        df = pd.read_csv(demo_csv)
+        df = pd.read_csv(demo_csv).rename(
+            columns={"total_complaints": "complaints", "timely_response_pct": "timely_pct"}
+        )
         if product_filter and product_filter in PRODUCT_GROUPS:
             df = df[df["product_group"] == product_filter]
         return df.to_dict(orient="records")

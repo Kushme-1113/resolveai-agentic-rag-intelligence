@@ -1,6 +1,11 @@
 # ResolveAI — Agentic RAG & Customer Complaint Intelligence
 
-> Hybrid FAISS + BM25 Retrieval-Augmented Generation, Bounded 6-Node LangGraph Compliance Agent, Fine-Tuned `all-MiniLM-L6-v2` NLP Complaint Classifier, DuckDB SQL Analytics, FastAPI Service, and 5 n8n Guardrail Workflows on Public CFPB Complaints (CC0 1.0).
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit%20App-0074B8?style=for-the-badge)](https://resolveai-agentic-rag-intelligence-fuyawxugpbofmy6ezpdrba.streamlit.app/)
+
+- **Live Public Demo:** [https://resolveai-agentic-rag-intelligence-fuyawxugpbofmy6ezpdrba.streamlit.app/](https://resolveai-agentic-rag-intelligence-fuyawxugpbofmy6ezpdrba.streamlit.app/) *(runs labeled Extractive Fallback Mode on free Streamlit Cloud; run locally for live `Qwen/Qwen2.5-0.5B-Instruct` generation)*
+- **Source Repository:** [https://github.com/Kushme-1113/resolveai-agentic-rag-intelligence](https://github.com/Kushme-1113/resolveai-agentic-rag-intelligence)
+
+> Hybrid FAISS + BM25 Retrieval-Augmented Generation, Bounded Cyclic 6-Node LangGraph Compliance Agent, Fine-Tuned `all-MiniLM-L6-v2` NLP Complaint Classifier, DuckDB SQL Analytics, FastAPI Service, and 5 n8n Guardrail Workflows on Public CFPB Complaints (CC0 1.0).
 
 ## Verified Quantitative Results
 
