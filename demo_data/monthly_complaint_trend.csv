@@ -1,0 +1,70 @@
+year_month,product_group,complaint_count
+2023-01,Checking or savings,208
+2023-01,Mortgage,174
+2023-01,Debt collection,121
+2023-01,Credit reporting,107
+2023-01,Credit card,102
+2023-02,Checking or savings,135
+2023-02,Mortgage,127
+2023-02,Debt collection,105
+2023-02,Credit reporting,104
+2023-02,Credit card,84
+2023-03,Mortgage,134
+2023-03,Debt collection,134
+2023-03,Credit reporting,124
+2023-03,Credit card,114
+2023-03,Checking or savings,111
+2023-04,Debt collection,122
+2023-04,Credit reporting,118
+2023-04,Credit card,109
+2023-04,Mortgage,104
+2023-04,Checking or savings,90
+2023-05,Debt collection,139
+2023-05,Credit reporting,130
+2023-05,Mortgage,124
+2023-05,Credit card,109
+2023-05,Checking or savings,106
+2023-06,Credit reporting,136
+2023-06,Credit card,131
+2023-06,Debt collection,122
+2023-06,Checking or savings,111
+2023-06,Mortgage,109
+2023-07,Credit card,170
+2023-07,Debt collection,126
+2023-07,Checking or savings,125
+2023-07,Credit reporting,119
+2023-07,Mortgage,101
+2023-08,Credit card,173
+2023-08,Mortgage,144
+2023-08,Credit reporting,144
+2023-08,Debt collection,125
+2023-08,Checking or savings,125
+2023-09,Credit reporting,146
+2023-09,Credit card,142
+2023-09,Checking or savings,120
+2023-09,Debt collection,116
+2023-09,Mortgage,108
+2023-10,Credit reporting,134
+2023-10,Credit card,132
+2023-10,Checking or savings,111
+2023-10,Debt collection,109
+2023-10,Mortgage,106
+2023-11,Debt collection,143
+2023-11,Credit reporting,129
+2023-11,Checking or savings,121
+2023-11,Credit card,113
+2023-11,Mortgage,99
+2023-12,Mortgage,98
+2023-12,Checking or savings,93
+2023-12,Debt collection,92
+2023-12,Credit card,90
+2023-12,Credit reporting,90
+2024-01,Mortgage,62
+2024-01,Debt collection,41
+2024-01,Checking or savings,38
+2024-01,Credit card,28
+2024-01,Credit reporting,19
+2024-02,Mortgage,10
+2024-02,Checking or savings,6
+2024-02,Debt collection,5
+2024-02,Credit card,3

@@ -1,0 +1,4 @@
+model,test_accuracy,macro_precision,macro_recall,macro_f1,test_inference_ms
+MiniLM Transformer (Fine-Tuned),0.8227,0.824,0.8233,0.8223,3507.87
+TF-IDF + Logistic Regression,0.82,0.826,0.8219,0.8196,116.76
+TF-IDF + LinearSVC,0.8187,0.8243,0.8207,0.8172,116.42

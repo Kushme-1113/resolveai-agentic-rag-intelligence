@@ -1,0 +1,5 @@
+-r requirements.txt
+mlflow-skinny>=2.12.0
+seaborn>=0.13.0
+jupyter>=1.0.0
+nbconvert>=7.16.0

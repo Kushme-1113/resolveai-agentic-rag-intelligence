@@ -1,0 +1,82 @@
+{
+  "name": "ResolveAI 01 \u2014 CFPB Complaint Ingestion & PII Redaction",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "n1",
+      "name": "Daily Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "n0",
+      "name": "When Executed via CLI or Subworkflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        200,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://huggingface.co/api/datasets/BEE-spoke-data/consumer-finance-complaints",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "n2",
+      "name": "Check CFPB Source Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json: {status: 'ready_for_local_etl', command: 'python3 -m src.data_pipeline', pii_redaction: true}}];"
+      },
+      "id": "n3",
+      "name": "Prepare Ingestion Job",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Daily Schedule Trigger": {
+      "main": [[{"node": "Check CFPB Source Status", "type": "main", "index": 0}]]
+    },
+    "When Executed via CLI or Subworkflow": {
+      "main": [[{"node": "Check CFPB Source Status", "type": "main", "index": 0}]]
+    },
+    "Check CFPB Source Status": {
+      "main": [[{"node": "Prepare Ingestion Job", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

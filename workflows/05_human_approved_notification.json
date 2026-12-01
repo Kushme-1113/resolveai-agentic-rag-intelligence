@@ -1,0 +1,110 @@
+{
+  "name": "ResolveAI 05 \u2014 Human-Approved Draft Notification Gate",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "resolveai-notify-gate",
+        "authentication": "headerAuth"
+      },
+      "id": "n1",
+      "name": "Review Decision Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "n0",
+      "name": "When Executed via CLI or Subworkflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        200,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.body?.human_approved === true && $json.body?.verification_passed === true}}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "n2",
+      "name": "Human Approved & Verified?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.APPROVED_WEBHOOK_URL || 'http://localhost:5678/webhook-test/resolveai-dryrun'}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ status: 'approved_dispatch', citations: $json.body?.cited_chunk_ids || [] }) }}"
+      },
+      "id": "n3",
+      "name": "Send Approved Notification (Disabled by Default)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        240
+      ],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Review Decision Webhook": {
+      "main": [
+        [
+          {
+            "node": "Human Approved & Verified?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed via CLI or Subworkflow": {
+      "main": [
+        [
+          {
+            "node": "Human Approved & Verified?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Human Approved & Verified?": {
+      "main": [
+        [
+          {
+            "node": "Send Approved Notification (Disabled by Default)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

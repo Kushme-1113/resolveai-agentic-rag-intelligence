@@ -1,0 +1,103 @@
+{
+  "name": "ResolveAI 02 \u2014 Scheduled Complaint Analytics Report",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "n1",
+      "name": "Weekly Analytics Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "n0",
+      "name": "When Executed via CLI or Subworkflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        200,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.RESOLVEAI_API_URL || 'http://host.docker.internal:8003'}}/analytics/summary"
+      },
+      "id": "n2",
+      "name": "Fetch Analytics Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nreturn [{json: {total_complaints: d.dataset?.total_complaints, rag_recall_at_5: d.rag_and_agent_evaluation?.recall_at_5}}];"
+      },
+      "id": "n3",
+      "name": "Format Weekly KPI Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly Analytics Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch Analytics Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed via CLI or Subworkflow": {
+      "main": [
+        [
+          {
+            "node": "Fetch Analytics Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Analytics Summary": {
+      "main": [
+        [
+          {
+            "node": "Format Weekly KPI Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

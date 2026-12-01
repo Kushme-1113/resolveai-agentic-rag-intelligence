@@ -1,0 +1,77 @@
+{
+  "name": "ResolveAI 04 \u2014 Bounded LangGraph Agent Invocation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "resolveai-agent-ask",
+        "authentication": "headerAuth"
+      },
+      "id": "n1",
+      "name": "Authenticated Query Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "n0",
+      "name": "When Executed via CLI or Subworkflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        200,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.RESOLVEAI_API_URL || 'http://host.docker.internal:8003'}}/agent/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: $json.body?.query || 'What are Reg Z credit card dispute timelines?', human_approved_notify: false }) }}"
+      },
+      "id": "n2",
+      "name": "Call ResolveAI Agent API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Authenticated Query Webhook": {
+      "main": [
+        [
+          {
+            "node": "Call ResolveAI Agent API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed via CLI or Subworkflow": {
+      "main": [
+        [
+          {
+            "node": "Call ResolveAI Agent API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
